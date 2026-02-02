@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sửa thông tin sách</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<!-- HEADER -->
+<div th:replace="layout/header :: body"></div>
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg rounded-4 p-4">
+        <h2 class="fw-bold mb-4">Sửa thông tin sách</h2>
+
+        <form th:action="@{/books/edit/{id}(id=${book.id})}"
+              th:object="${book}"
+              method="post"
+              enctype="multipart/form-data">
+
+            <!-- ID -->
+            <p><b>ID:</b> <span th:text="${book.id}"></span></p>
+
+            <!-- Title -->
+            <div class="mb-3">
+                <label class="form-label">Tiêu đề</label>
+                <input type="text"
+                       th:field="*{title}"
+                       class="form-control"
+                       required>
+            </div>
+
+            <!-- Author -->
+            <div class="mb-3">
+                <label class="form-label">Tác giả</label>
+                <input type="text"
+                       th:field="*{author}"
+                       class="form-control"
+                       required>
+            </div>
+
+            <!-- Price -->
+            <div class="mb-3">
+                <label class="form-label">Giá (VNĐ)</label>
+                <input type="number"
+                       th:field="*{price}"
+                       class="form-control"
+                       required>
+            </div>
+
+            <!-- Category -->
+            <div class="mb-3">
+                <label class="form-label">Thể loại</label>
+
+                <select th:field="*{category}" class="form-select" required>
+                    <option value="">-- Chọn thể loại --</option>
+
+                    <option th:each="c : ${categories}"
+                            th:value="${c.name}"
+                            th:text="${c.name}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Ảnh hiện tại:</label><br>
+
+                <img th:if="${book.imageName != null}"
+                     th:src="@{/uploads/{img}(img=${book.imageName})}"
+                     width="90"
+                     height="120"
+                     style="object-fit:cover; border-radius:10px; border:1px solid #ddd;">
+
+                <p th:if="${book.imageName == null}" class="text-muted">
+                    (Chưa có ảnh)
+                </p>
+            </div>
+
+            <!-- Upload New Image -->
+            <div class="mb-3">
+                <label class="form-label">Chọn ảnh mới (nếu muốn đổi)</label>
+                <input type="file"
+                       name="imageFile"
+                       class="form-control"
+                       accept="image/*">
+            </div>
+
+            <!-- Buttons -->
+            <button type="submit" class="btn btn-warning">
+                Cập nhật
+            </button>
+
+            <a th:href="@{/books}" class="btn btn-secondary">
+                Quay lại
+            </a>
+
+        </form>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div th:replace="layout/footer :: body"></div>
+
+</body>
+</html>
