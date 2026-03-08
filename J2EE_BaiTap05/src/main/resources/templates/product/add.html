@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add / Edit Product</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Add / Edit Product</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form th:action="@{/products/save}"
+                          th:object="${product}"
+                          method="post">
+
+                        <!-- IMPORTANT: Fix edit -->
+                        <input type="hidden" th:field="*{id}">
+
+                        <!-- Product Name -->
+                        <div class="mb-3">
+                            <label class="form-label">Product Name</label>
+
+                            <input type="text"
+                                   th:field="*{name}"
+                                   class="form-control"
+                                   placeholder="Enter product name"
+                                   required>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="mb-3">
+                            <label class="form-label">Price</label>
+
+                            <input type="number"
+                                   step="0.01"
+                                   th:field="*{price}"
+                                   class="form-control"
+                                   placeholder="Enter price"
+                                   required>
+                        </div>
+
+                        <!-- Image -->
+                        <div class="mb-3">
+                            <label class="form-label">Image URL</label>
+
+                            <input type="text"
+                                   th:field="*{image}"
+                                   class="form-control"
+                                   placeholder="Enter image URL">
+                        </div>
+
+                        <!-- Category -->
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+
+                            <select th:field="*{category.id}"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">-- Select Category --</option>
+
+                                <option th:each="c : ${categories}"
+                                        th:value="${c.id}"
+                                        th:text="${c.name}">
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between">
+
+                            <a th:href="@{/products}"
+                               class="btn btn-secondary">
+                                Back
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                Save Product
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

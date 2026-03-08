@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$CONTENT_TITLE - Product App">Product App</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/products}">Product Manager</a>
+
+        <div>
+            <a class="btn btn-outline-light" th:href="@{/products}">Home</a>
+            <a class="btn btn-success" th:href="@{/products/add}">Add Product</a>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container mt-4" layout:fragment="content">
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-light text-center p-3 mt-5">
+    <p>© 2025 - Product Website</p>
+</footer>
+
+</body>
+</html>
